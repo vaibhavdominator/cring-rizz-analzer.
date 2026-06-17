@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cringe & Rizz Analyzer - Paste any text and get your Rizz Score, Cringe Score, Sigma Score & more. The ultimate text analysis tool for Gen-Z.">
+  <meta name="keywords" content="rizz analyzer, cringe score, sigma score, text analyzer, pickup line analyzer, instagram bio analyzer, chat analyzer">
+  <meta name="author" content="CringeRizz">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0f0a">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cringe & Rizz Analyzer">
+  <meta property="og:description" content="Paste any text and discover your Rizz Score, Cringe Score, Sigma Score & more. The ultimate Gen-Z text analyzer.">
+  <meta property="og:url" content="https://cringerizz.com">
+  <meta property="og:site_name" content="Cringe & Rizz Analyzer">
+  <meta property="og:image" content="https://cringerizz.com/og-image.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cringe & Rizz Analyzer">
+  <meta name="twitter:description" content="Discover your Rizz Score, Cringe Score, Sigma Score & more.">
+  <meta name="twitter:image" content="https://cringerizz.com/og-image.png">
+
+  <title>Cringe & Rizz Analyzer | Ultimate Text Analysis Tool</title>
+  <link rel="canonical" href="https://cringerizz.com">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="aurora-canvas"></canvas>
+  <div id="particles-container"></div>
+
+  <!-- Top Banner Ad Placeholder -->
+  <div class="ad-placeholder ad-top-banner" id="ad-top">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-content">728 × 90 Ad Space</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">👑</span>
+        <span class="logo-text">CringeRizz</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link active" data-page="home">Home</a>
+        <a href="#analyzer" class="nav-link" data-page="analyzer">Analyzer</a>
+        <a href="#about" class="nav-link" data-page="about">About</a>
+        <a href="#contact" class="nav-link" data-page="contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-icon-dark">☀️</span>
+          <span class="theme-icon-light">🌙</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-content">
+      <a href="#home" class="mobile-link" data-page="home">Home</a>
+      <a href="#analyzer" class="mobile-link" data-page="analyzer">Analyzer</a>
+      <a href="#about" class="mobile-link" data-page="about">About</a>
+      <a href="#contact" class="mobile-link" data-page="contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- Page Container -->
+  <main class="page-container" id="page-container">
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-badge">✨ #1 Text Analyzer in the Universe</div>
+        <h1 class="hero-title">
+          <span class="title-line">Cringe &</span>
+          <span class="title-line gradient-text">Rizz Analyzer</span>
+        </h1>
+        <p class="hero-subtitle">Paste any text — Instagram bio, WhatsApp about, chat messages, pickup lines — and discover your ultimate Rizz Score, Cringe Score, and more.</p>
+        <div class="hero-actions">
+          <a href="#analyzer" class="btn btn-primary">
+            <span>Analyze Now</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <button class="btn btn-secondary" id="random-roast-btn">
+            <span>Random Roast 🔥</span>
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number" data-count="42069">0</span>
+            <span class="stat-label">Analyses Done</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="69420">0</span>
+            <span class="stat-label">Rizzes Detected</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-count="1337">0</span>
+            <span class="stat-label">Sigma Moves</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Challenge Card -->
+      <div class="section-container">
+        <div class="glass-card challenge-card">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <h3>Daily Rizz Challenge</h3>
+          </div>
+          <p class="challenge-text" id="daily-challenge">Loading today's challenge...</p>
+          <button class="btn btn-accent" id="accept-challenge-btn">Accept Challenge</button>
+        </div>
+      </div>
+
+      <!-- In-Content Ad -->
+      <div class="ad-placeholder ad-in-content">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-content">In-Content Ad Space</div>
+      </div>
+
+      <!-- Features Section -->
+      <div class="section-container">
+        <h2 class="section-title">What We Analyze</h2>
+        <div class="features-grid">
+          <div class="glass-card feature-card">
+            <span class="feature-icon">📸</span>
+            <h3>Instagram Bio</h3>
+            <p>Your bio says a lot. We decode the cringe and rizz hidden in those 150 characters.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <span class="feature-icon">💬</span>
+            <h3>WhatsApp About</h3>
+            <p>"Available" or "Busy"? Let us rate the sigma energy of your status.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <span class="feature-icon">✍️</span>
+            <h3>Captions</h3>
+            <p>From fire 🔥 to straight cringe 🗑️ — we judge your caption game objectively.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <span class="feature-icon">💌</span>
+            <h3>Chat Messages</h3>
+            <p>Paste your flirty texts. We'll tell you if you have rizz or if you need help.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <span class="feature-icon">💘</span>
+            <h3>Pickup Lines</h3>
+            <p>Cheesy or smooth? Our analyzer separates the legends from the desperate.</p>
+          </div>
+          <div class="glass-card feature-card">
+            <span class="feature-icon">📊</span>
+            <h3>6 Score Metrics</h3>
+            <p>Rizz, Cringe, Sigma, Confidence, Reply Chance, and more — all calculated live.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Random Roast Display -->
+      <div class="roast-overlay" id="roast-overlay">
+        <div class="glass-card roast-popup">
+          <button class="roast-close" id="roast-close">✕</button>
+          <h3 class="roast-title">🔥 Random Roast</h3>
+          <p class="roast-text" id="roast-text"></p>
+          <button class="btn btn-primary" id="new-roast-btn">New Roast</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYZER PAGE -->
+    <section class="page" id="page-analyzer">
+      <div class="section-container">
+        <div class="analyzer-header">
+          <h1 class="page-title gradient-text">Text Analyzer</h1>
+          <p class="page-subtitle">Paste your text below and let the algorithm judge you</p>
+        </div>
+
+        <div class="analyzer-layout">
+          <div class="analyzer-main">
+            <div class="glass-card analyzer-card">
+              <div class="category-selector">
+                <button class="category-btn active" data-category="auto">🔍 Auto Detect</button>
+                <button class="category-btn" data-category="instagram">📸 Instagram Bio</button>
+                <button class="category-btn" data-category="whatsapp">💬 WhatsApp About</button>
+                <button class="category-btn" data-category="caption">✍️ Caption</button>
+                <button class="category-btn" data-category="chat">💌 Chat Message</button>
+                <button class="category-btn" data-category="pickup">💘 Pickup Line</button>
+              </div>
+
+              <div class="input-wrapper">
+                <textarea id="text-input" class="text-input" placeholder="Paste your text here... (Instagram bio, chat message, pickup line, caption, or anything)" maxlength="2000"></textarea>
+                <div class="input-footer">
+                  <span class="char-count"><span id="char-count">0</span>/2000</span>
+                  <button class="clear-btn" id="clear-btn">Clear</button>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-analyze" id="analyze-btn">
+                <span class="btn-text">Analyze Text</span>
+                <span class="btn-loader"></span>
+              </button>
+            </div>
+
+            <!-- Skeleton Loader -->
+            <div class="skeleton-loader" id="skeleton-loader" style="display:none;">
+              <div class="skeleton-card">
+                <div class="skeleton-line skeleton-title"></div>
+                <div class="skeleton-circles">
+                  <div class="skeleton-circle"></div>
+                  <div class="skeleton-circle"></div>
+                  <div class="skeleton-circle"></div>
+                </div>
+                <div class="skeleton-line skeleton-long"></div>
+                <div class="skeleton-line skeleton-medium"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="analyzer-sidebar">
+            <!-- Sidebar Ad -->
+            <div class="ad-placeholder ad-sidebar">
+              <span class="ad-label">Advertisement</span>
+              <div class="ad-content">Sidebar Ad</div>
+            </div>
+
+            <div class="glass-card sidebar-card">
+              <h3>🏆 Recent Analyses</h3>
+              <div class="history-list" id="history-list">
+                <p class="history-empty">No analyses yet. Start by pasting some text!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS PAGE -->
+    <section class="page" id="page-results">
+      <div class="section-container">
+        <h1 class="page-title gradient-text">Your Results</h1>
+        <p class="page-subtitle" id="results-subtitle">Here's what we think about your text</p>
+
+        <div class="results-grid">
+          <!-- Circular Progress Scores -->
+          <div class="score-cards-row">
+            <div class="glass-card score-card">
+              <div class="circular-progress" data-score="0" data-color="#d4af37">
+                <svg viewBox="0 0 120 120">
+                  <circle class="progress-bg" cx="60" cy="60" r="54"/>
+                  <circle class="progress-fill" cx="60" cy="60" r="54"/>
+                </svg>
+                <span class="score-value">0</span>
+              </div>
+              <h3 class="score-label">Rizz Score</h3>
+              <p class="score-desc" id="rizz-desc">Analyzing...</p>
+            </div>
+
+            <div class="glass-card score-card">
+              <div class="circular-progress" data-score="0" data-color="#e74c3c">
+                <svg viewBox="0 0 120 120">
+                  <circle class="progress-bg" cx="60" cy="60" r="54"/>
+                  <circle class="progress-fill" cx="60" cy="60" r="54"/>
+                </svg>
+                <span class="score-value">0</span>
+              </div>
+              <h3 class="score-label">Cringe Score</h3>
+              <p class="score-desc" id="cringe-desc">Analyzing...</p>
+            </div>
+
+            <div class="glass-card score-card">
+              <div class="circular-progress" data-score="0" data-color="#9b59b6">
+                <svg viewBox="0 0 120 120">
+                  <circle class="progress-bg" cx="60" cy="60" r="54"/>
+                  <circle class="progress-fill" cx="60" cy="60" r="54"/>
+                </svg>
+                <span class="score-value">0</span>
+              </div>
+              <h3 class="score-label">Sigma Score</h3>
+              <p class="score-desc" id="sigma-desc">Analyzing...</p>
+            </div>
+
+            <div class="glass-card score-card">
+              <div class="circular-progress" data-score="0" data-color="#2ecc71">
+                <svg viewBox="0 0 120 120">
+                  <circle class="progress-bg" cx="60" cy="60" r="54"/>
+                  <circle class="progress-fill" cx="60" cy="60" r="54"/>
+                </svg>
+                <span class="score-value">0</span>
+              </div>
+              <h3 class="score-label">Confidence</h3>
+              <p class="score-desc" id="confidence-desc">Analyzing...</p>
+            </div>
+
+            <div class="glass-card score-card">
+              <div class="circular-progress" data-score="0" data-color="#3498db">
+                <svg viewBox="0 0 120 120">
+                  <circle class="progress-bg" cx="60" cy="60" r="54"/>
+                  <circle class="progress-fill" cx="60" cy="60" r="54"/>
+                </svg>
+                <span class="score-value">0</span>
+              </div>
+              <h3 class="score-label">Reply Chance</h3>
+              <p class="score-desc" id="reply-desc">Analyzing...</p>
+            </div>
+          </div>
+
+          <!-- Roast & Compliment -->
+          <div class="results-text-row">
+            <div class="glass-card result-text-card roast-card">
+              <span class="card-badge">🔥</span>
+              <h3>Funny Roast</h3>
+              <p id="result-roast">Your text needs professional help...</p>
+            </div>
+            <div class="glass-card result-text-card compliment-card">
+              <span class="card-badge">✨</span>
+              <h3>Funny Compliment</h3>
+              <p id="result-compliment">You're doing better than most...</p>
+            </div>
+          </div>
+
+          <!-- Achievement Badges -->
+          <div class="glass-card achievements-card">
+            <h3>🏅 Achievements Unlocked</h3>
+            <div class="badges-grid" id="badges-grid">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="results-actions">
+            <button class="btn btn-primary" id="share-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share Result
+            </button>
+            <button class="btn btn-secondary" id="copy-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copy Result
+            </button>
+            <button class="btn btn-secondary" id="download-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PNG
+            </button>
+            <button class="btn btn-accent" id="save-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Locally
+            </button>
+            <button class="btn btn-primary" id="new-analysis-btn">
+              New Analysis
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="page" id="page-about">
+      <div class="section-container">
+        <h1 class="page-title gradient-text">About CringeRizz</h1>
+        <p class="page-subtitle">The world's most advanced (and fun) text analyzer</p>
+
+        <div class="about-grid">
+          <div class="glass-card about-card">
+            <span class="feature-icon">🚀</span>
+            <h3>Our Mission</h3>
+            <p>We built CringeRizz to help Gen-Z understand their texting game. Our AI-powered algorithm analyzes your text across multiple dimensions — from rizz potential to cringe levels — giving you honest, hilarious feedback. Whether you're sliding into DMs or crafting the perfect bio, we've got you covered.</p>
+          </div>
+
+          <div class="glass-card about-card">
+            <span class="feature-icon">⚡</span>
+            <h3>How It Works</h3>
+            <p>Our algorithm uses advanced text analysis including sentiment analysis, word pattern matching, emoji detection, punctuation analysis, and a massive database of Gen-Z slang. Every text is analyzed in real-time across 6 different metrics to give you the most accurate (and entertaining) results possible.</p>
+          </div>
+
+          <div class="glass-card about-card">
+            <span class="feature-icon">🎯</span>
+            <h3>What We Measure</h3>
+            <p><strong>Rizz Score:</strong> Your charm and smoothness level.<br>
+            <strong>Cringe Score:</strong> How awkward or try-hard your text is.<br>
+            <strong>Sigma Score:</strong> Your independence and dominant energy.<br>
+            <strong>Confidence:</strong> How assertive and bold your text sounds.<br>
+            <strong>Reply Chance:</strong> The probability you'll get a response.</p>
+          </div>
+
+          <div class="glass-card about-card">
+            <span class="feature-icon">💡</span>
+            <h3>Is This Serious?</h3>
+            <p>CringeRizz is designed for entertainment and fun. While our algorithm is surprisingly accurate, this is meant to be shared with friends, used for laughs, and enjoyed as a social experience. Don't take the scores too seriously — unless your cringe score is above 80. Then maybe reconsider your life choices. 😂</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY PAGE -->
+    <section class="page" id="page-privacy">
+      <div class="section-container">
+        <h1 class="page-title gradient-text">Privacy Policy</h1>
+        <p class="page-subtitle">Last updated: June 2026</p>
+
+        <div class="glass-card policy-card">
+          <h3>1. Information We Collect</h3>
+          <p>CringeRizz Analyzer operates entirely in your browser. We do <strong>not</strong> collect, store, or transmit any text you paste into our analyzer. All analysis is performed locally on your device using JavaScript. Your text never leaves your browser.</p>
+
+          <h3>2. Local Storage</h3>
+          <p>We use browser local storage to save your analysis history, theme preferences, and daily challenge progress on your device. This data is stored only on your device and can be cleared at any time through your browser settings.</p>
+
+          <h3>3. Cookies & Third-Party Services</h3>
+          <p>Our website may display advertisements from third-party ad networks. These advertisers may use cookies and similar technologies to serve personalized ads. We do not control the data collected by these third-party services. Please refer to their respective privacy policies for more information.</p>
+
+          <h3>4. Analytics</h3>
+          <p>We may use privacy-respecting analytics tools to understand how visitors interact with our website. This data is aggregated and does not personally identify you.</p>
+
+          <h3>5. Data Security</h3>
+          <p>Since all text analysis happens locally in your browser, your input data is inherently secure. We have no servers that store your text content. We implement reasonable security measures to protect the limited data we do handle.</p>
+
+          <h3>6. Children's Privacy</h3>
+          <p>CringeRizz is not directed at children under 13. We do not knowingly collect information from children under 13. If you are under 13, please do not use our service.</p>
+
+          <h3>7. Changes to This Policy</h3>
+          <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. Continued use of CringeRizz after changes constitutes acceptance of the updated policy.</p>
+
+          <h3>8. Contact Us</h3>
+          <p>If you have questions about this Privacy Policy, please <a href="#contact">contact us</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMS OF SERVICE PAGE -->
+    <section class="page" id="page-terms">
+      <div class="section-container">
+        <h1 class="page-title gradient-text">Terms of Service</h1>
+        <p class="page-subtitle">Last updated: June 2026</p>
+
+        <div class="glass-card policy-card">
+          <h3>1. Acceptance of Terms</h3>
+          <p>By accessing and using CringeRizz Analyzer ("the Service"), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please do not use the Service.</p>
+
+          <h3>2. Description of Service</h3>
+          <p>CringeRizz Analyzer is an entertainment tool that analyzes text input and provides humorous scores and feedback. The Service is provided "as is" and is intended for entertainment and social purposes only.</p>
+
+          <h3>3. Entertainment Purpose Only</h3>
+          <p>The scores, feedback, roasts, and compliments generated by CringeRizz are for entertainment purposes only. They should not be used as serious assessments of personality, character, or social skills. Results may be humorous and exaggerated. Do not take any analysis results seriously.</p>
+
+          <h3>4. User Responsibilities</h3>
+          <p>You are responsible for the text you input into the analyzer. Do not input content that is illegal, harmful, threatening, abusive, harassing, defamatory, or otherwise objectionable. You agree not to use the Service to harass, bully, or harm others.</p>
+
+          <h3>5. Intellectual Property</h3>
+          <p>All content, design, code, and branding of CringeRizz Analyzer are the intellectual property of CringeRizz. You may not copy, modify, distribute, or reverse-engineer any part of the Service without explicit written permission.</p>
+
+          <h3>6. Limitation of Liability</h3>
+          <p>CringeRizz and its creators shall not be held liable for any damages arising from the use of this Service. The Service is provided without warranties of any kind, either express or implied.</p>
+
+          <h3>7. Advertisements</h3>
+          <p>The Service displays advertisements from third-party networks. CringeRizz is not responsible for the content of these advertisements or any damages arising from interaction with advertisers.</p>
+
+          <h3>8. Termination</h3>
+          <p>We reserve the right to terminate or restrict access to the Service at any time, for any reason, without notice.</p>
+
+          <h3>9. Changes to Terms</h3>
+          <p>We reserve the right to modify these Terms of Service at any time. Changes will be effective immediately upon posting. Your continued use of the Service constitutes acceptance of modified terms.</p>
+
+          <h3>10. Contact</h3>
+          <p>For questions about these Terms, please <a href="#contact">contact us</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section class="page" id="page-contact">
+      <div class="section-container">
+        <h1 class="page-title gradient-text">Contact Us</h1>
+        <p class="page-subtitle">Got feedback, suggestions, or found a bug? Let us know!</p>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-form-card">
+            <form id="contact-form" class="contact-form">
+              <div class="form-group">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="Enter your name" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <select id="contact-subject" class="form-input">
+                  <option value="feedback">Feedback</option>
+                  <option value="bug">Bug Report</option>
+                  <option value="suggestion">Feature Suggestion</option>
+                  <option value="collab">Collaboration</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" class="form-input form-textarea" placeholder="Type your message here..." rows="5" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                <span>Send Message</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
+            <div class="form-success" id="form-success" style="display:none;">
+              <span class="success-icon">✅</span>
+              <h3>Message Sent!</h3>
+              <p>Thanks for reaching out. We'll get back to you soon!</p>
+            </div>
+          </div>
+
+          <div class="contact-info-col">
+            <div class="glass-card contact-info-card">
+              <span class="feature-icon">📧</span>
+              <h3>Email</h3>
+              <p>hello@cringerizz.com</p>
+            </div>
+            <div class="glass-card contact-info-card">
+              <span class="feature-icon">📸</span>
+              <h3>Instagram</h3>
+              <p>@cringerizz</p>
+            </div>
+            <div class="glass-card contact-info-card">
+              <span class="feature-icon">🐦</span>
+              <h3>Twitter</h3>
+              <p>@cringerizz</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Sticky Ad -->
+  <div class="ad-placeholder ad-bottom-sticky" id="ad-bottom">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-content">320 × 50 Sticky Ad</div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-icon">👑</span>
+        <span class="logo-text">CringeRizz</span>
+        <p class="footer-tagline">The Ultimate Text Analyzer</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 CringeRizz Analyzer. All rights reserved. Made with 💚 and ✨</p>
+    </div>
+  </footer>
+
+  <!-- Result Share Card (hidden, used for PNG export) -->
+  <div id="share-card" class="share-card-export">
+    <div class="share-card-inner">
+      <div class="share-card-header">
+        <span class="share-logo">👑</span>
+        <span class="share-brand">CringeRizz</span>
+      </div>
+      <div class="share-card-body">
+        <h2 id="share-card-title">My Rizz Results</h2>
+        <div class="share-scores" id="share-card-scores"></div>
+        <p class="share-card-roast" id="share-card-roast"></p>
+      </div>
+      <div class="share-card-footer">
+        <p>Try it yourself → cringerizz.com</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
